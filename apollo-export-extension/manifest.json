@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Apollo Visible Export",
+  "version": "1.0",
+  "description": "Export visible Apollo results to CSV",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

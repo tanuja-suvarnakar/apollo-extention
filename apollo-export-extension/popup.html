@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --primary: #ff5a5f;
+      --border: #e2e4ea;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --bg: #f5f6fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      min-width: 340px;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 90, 95, 0.08);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .section {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mode-row {
+      margin-bottom: 8px;
+    }
+
+    .mode-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mode-options {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mode-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .mode-options input[type="radio"] {
+      margin: 0;
+    }
+
+    .mode-options label:hover {
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    .mode-options input[type="radio"]:checked + span {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .mode-options input[type="radio"]:checked
+      ~ .pill-border {
+      border-color: var(--primary);
+      background: rgba(255, 90, 95, 0.05);
+    }
+
+    /* trick: span+div to draw pill border */
+    .pill-border {
+      position: absolute;
+      inset: -4px -8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .mode-option-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .inputs-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 4px;
+      font-size: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .inputs-row input[type="number"] {
+      width: 100%;
+      padding: 5px 7px;
+      font-size: 13px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      outline: none;
+      text-align: right;
+      transition: border-color 0.12s, box-shadow 0.12s;
+    }
+
+    .inputs-row input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(255, 90, 95, 0.18);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    #status {
+      font-size: 11px;
+      color: #b91c1c;
+      margin-top: 4px;
+      min-height: 13px;
+    }
+
+    .buttons {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    button {
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #cancelBtn {
+      border-color: var(--border);
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    #cancelBtn:hover {
+      background: #f9fafb;
+    }
+
+    #exportBtn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+
+    #exportBtn:hover {
+      background: #ff454b;
+      border-color: #ff454b;
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    .btn-icon {
+      font-size: 11px;
+    }
+
+    .dim {
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">↓</div>
+      <div>
+        <div class="card-title">Export visible results</div>
+        <div class="card-subtitle">Choose how much data you want to download</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="mode-row">
+        <div class="mode-label">Progress mode</div>
+        <div class="mode-options">
+          <label class="mode-option-wrapper">
+            <input type="radio" name="mode" value="items" id="modeItems" checked>
+            <span>By items</span>
+            <div class="pill-border"></div>
+          </label>
+
+          <label class="mode-option-wrapper">
+            <input type="radio" name="mode" value="pages" id="modePages">
+            <span>By pages</span>
+            <div class="pill-border"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="inputs-row">
+        <div>
+          <label for="itemsInput" class="field-label">Items to download</label>
+          <input id="itemsInput" type="number" min="1" value="2500">
+        </div>
+        <div>
+          <label for="pagesInput" class="field-label">Max pages</label>
+          <input id="pagesInput" type="number" min="1" value="10">
+        </div>
+      </div>
+
+      <div class="hint">
+        You can multitask while exporting, but please keep this tab open.
+      </div>
+
+      <div id="status"></div>
+
+      <div class="buttons">
+        <button id="cancelBtn" type="button">
+          Cancel
+        </button>
+        <button id="exportBtn" type="button">
+          <span>Export</span>
+          <span class="btn-icon">➜</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
